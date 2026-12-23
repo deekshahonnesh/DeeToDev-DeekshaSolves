@@ -1,23 +1,22 @@
 class Solution:
     def findShortestSubArray(self, nums: List[int]) -> int:
-        count = {}
+         
+         count = {}
+         first = {}
+         last = {}
+    
+         for index, num in enumerate(nums):
+             if num not in first:
+                first[num] = index
+             last[num] = index
+             count[num] = count.get(num, 0) + 1
         
-        for i in nums:
-            count[i] = count.get(i, 0) + 1
+         max_freq = max(count.values())
+         min_length = len(nums)
+    
+         for num in count:
+             if count[num] == max_freq:
+                length = last[num] - first[num] + 1
+                min_length = min(min_length, length)
             
-        value = max(count.values())
-        ans = len(nums)
-        
-        for k in count:
-            if count[k] == value:
-                m = []
-                first = nums.index(k)
-                last = len(nums) - 1 - nums[::-1].index(k)
-                
-                for i in nums[first : last + 1]:
-                    m.append(i)
-                    if m.count(k) == value:
-                        ans = min(ans, len(m))
-                        break
-                        
-        return ans
+         return min_length
